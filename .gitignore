@@ -17,10 +17,6 @@ venv/
 env/
 ENV/
 
-# Allure results
-allure-results/
-allure-report/
-
 # IDEs
 .vscode/
 .idea/
