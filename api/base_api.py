@@ -1,7 +1,7 @@
 import requests
 
 class BaseAPI:
-    BASE_URL = "https://stellarburgers.nomoreparties.site/api"
+    BASE_URL = "https://stellarburgers.education-services.ru/api"
 
     @staticmethod
     def post(endpoint, data=None, headers=None):
