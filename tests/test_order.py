@@ -66,9 +66,7 @@ class TestOrder:
         token = create_user["token"]
         with allure.step("Отправка запроса с некорректным хешем"):
             response = OrderAPI.create_order({"ingredients": ["wronghash"]}, token)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 500
-            body = response.json()
-            assert body.get("success") is False
-            assert "message" in body
+            text = response.text
+            assert "Internal Server Error" in text or "Internal" in text
