@@ -1,5 +1,5 @@
 import allure
-from .base_api import BaseAPI
+from api.base_api import BaseAPI
 from urls import LOGIN_URL
 
 class AuthAPI(BaseAPI):
