@@ -1,6 +1,6 @@
 import requests
 import allure
-from urls import CREATE_ORDER_URL
+from urls import ORDERS_URL
 
 
 class OrderAPI:
@@ -9,7 +9,7 @@ class OrderAPI:
     @allure.step("Создание заказа")
     def create_order(data, token=None):
         headers = {"Authorization": token} if token else {}
-        response = requests.post(CREATE_ORDER_URL, json=data, headers=headers)
+        response = requests.post(ORDERS_URL, json=data, headers=headers)
         try:
             body = response.json()
         except ValueError:
