@@ -12,7 +12,6 @@ class TestOrder:
         order = {"ingredients": ["61c0c5a71d1f82001bdaaa6d"]}
         with allure.step("Отправка запроса создания заказа с авторизацией"):
             response = OrderAPI.create_order(order, token)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 200
             body = response.json()
@@ -26,7 +25,6 @@ class TestOrder:
         order = {"ingredients": ["61c0c5a71d1f82001bdaaa6d", "61c0c5a71d1f82001bdaaa6f"]}
         with allure.step("Отправка запроса с несколькими ингредиентами"):
             response = OrderAPI.create_order(order, token)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 200
             body = response.json()
@@ -40,7 +38,6 @@ class TestOrder:
         order = {"ingredients": ["61c0c5a71d1f82001bdaaa6d"]}
         with allure.step("Отправка запроса без токена"):
             response = OrderAPI.create_order(order)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 200
             body = response.json()
@@ -53,7 +50,6 @@ class TestOrder:
         token = create_user["token"]
         with allure.step("Отправка запроса без ингредиентов"):
             response = OrderAPI.create_order({"ingredients": []}, token)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 400
             body = response.json()

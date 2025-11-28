@@ -12,7 +12,6 @@ class TestUser:
         data = generate_user()
         with allure.step("Отправка запроса регистрации уникального пользователя"):
             response = UserAPI.create_user(data)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 200
             body = response.json()
@@ -26,7 +25,6 @@ class TestUser:
         UserAPI.create_user(data)
         with allure.step("Отправка повторного запроса регистрации того же пользователя"):
             response = UserAPI.create_user(data)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 403
             body = response.json()
@@ -40,7 +38,6 @@ class TestUser:
         del data["email"]
         with allure.step("Отправка запроса регистрации без email"):
             response = UserAPI.create_user(data)
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 403
             body = response.json()

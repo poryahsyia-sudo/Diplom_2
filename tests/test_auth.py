@@ -11,7 +11,6 @@ class TestAuth:
         user = create_user["user"]
         with allure.step("Отправка запроса авторизации с валидными данными"):
             response = AuthAPI.login_user({"email": user["email"], "password": user["password"]})
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 200
             body = response.json()
@@ -24,7 +23,6 @@ class TestAuth:
     def test_login_wrong_credentials(self):
         with allure.step("Отправка запроса авторизации с неверными данными"):
             response = AuthAPI.login_user({"email": "wrong@mail.com", "password": "12345"})
-
         with allure.step("Проверка статуса и тела ответа"):
             assert response.status_code == 401
             body = response.json()

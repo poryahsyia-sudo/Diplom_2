@@ -1,0 +1,1 @@
+{'success': True, 'name': 'Флюоресцентный бургер', 'order': {'number': 7788}}
