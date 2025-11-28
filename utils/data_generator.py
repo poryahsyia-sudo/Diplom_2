@@ -1,12 +1,15 @@
 import random
 import string
 
-def random_string(length=8):
-    return ''.join(random.choices(string.ascii_letters + string.digits, k=length))
+def random_email():
+    return f"{''.join(random.choices(string.ascii_lowercase, k=6))}@example.com"
 
-def user_data():
+def random_password():
+    return ''.join(random.choices(string.ascii_letters + string.digits, k=8))
+
+def generate_user():
     return {
-        "email": f"{random_string()}@mail.com",
-        "password": random_string(10),
-        "name": random_string(6)
+        "email": random_email(),
+        "password": random_password(),
+        "name": ''.join(random.choices(string.ascii_letters, k=6))
     }
