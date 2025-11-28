@@ -1,5 +1,5 @@
 import allure
-from base_api import BaseAPI
+from .base_api import BaseAPI
 from urls import ORDERS_URL
 
 class OrderAPI(BaseAPI):
