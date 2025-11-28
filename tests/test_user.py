@@ -10,22 +10,39 @@ class TestUser:
     @allure.title("Создание уникального пользователя")
     def test_create_unique_user(self):
         data = user_data()
-        response = UserAPI.create_user(data)
-        assert response.status_code == 200
-        assert response.json()["success"] is True
+        with allure.step("Отправка запроса регистрации уникального пользователя"):
+            response = UserAPI.create_user(data)
+
+        with allure.step("Проверка статуса и тела ответа"):
+            assert response.status_code == 200
+            body = response.json()
+            assert body.get("success") is True
+            assert "accessToken" in body
 
     @allure.story("Регистрация существующего пользователя")
     @allure.title("Попытка создать пользователя, который уже зарегистрирован")
     def test_create_existing_user(self):
         data = user_data()
         UserAPI.create_user(data)
-        response = UserAPI.create_user(data)
-        assert response.status_code == 403
+        with allure.step("Отправка повторного запроса регистрации того же пользователя"):
+            response = UserAPI.create_user(data)
+
+        with allure.step("Проверка статуса и тела ответа"):
+            assert response.status_code == 403
+            body = response.json()
+            assert body.get("success") is False
+            assert "message" in body
 
     @allure.story("Регистрация с пропущенным обязательным полем")
     @allure.title("Создание пользователя без email")
     def test_create_user_missing_field(self):
         data = user_data()
         del data["email"]
-        response = UserAPI.create_user(data)
-        assert response.status_code == 403
+        with allure.step("Отправка запроса регистрации без email"):
+            response = UserAPI.create_user(data)
+
+        with allure.step("Проверка статуса и тела ответа"):
+            assert response.status_code == 403
+            body = response.json()
+            assert body.get("success") is False
+            assert "message" in body
