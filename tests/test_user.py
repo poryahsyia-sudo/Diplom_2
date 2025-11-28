@@ -1,7 +1,7 @@
 import pytest
 import allure
 from api.user_api import UserAPI
-from utils.data_generator import user_data
+from utils.data_generator import generate_user
 
 @allure.feature("User Registration")
 class TestUser:
@@ -9,7 +9,7 @@ class TestUser:
     @allure.story("Регистрация нового пользователя")
     @allure.title("Создание уникального пользователя")
     def test_create_unique_user(self):
-        data = user_data()
+        data = generate_user()
         with allure.step("Отправка запроса регистрации уникального пользователя"):
             response = UserAPI.create_user(data)
 
@@ -22,7 +22,7 @@ class TestUser:
     @allure.story("Регистрация существующего пользователя")
     @allure.title("Попытка создать пользователя, который уже зарегистрирован")
     def test_create_existing_user(self):
-        data = user_data()
+        data = generate_user()
         UserAPI.create_user(data)
         with allure.step("Отправка повторного запроса регистрации того же пользователя"):
             response = UserAPI.create_user(data)
@@ -36,7 +36,7 @@ class TestUser:
     @allure.story("Регистрация с пропущенным обязательным полем")
     @allure.title("Создание пользователя без email")
     def test_create_user_missing_field(self):
-        data = user_data()
+        data = generate_user()
         del data["email"]
         with allure.step("Отправка запроса регистрации без email"):
             response = UserAPI.create_user(data)
